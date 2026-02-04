@@ -15,8 +15,11 @@ return new class extends Migration {
             $table->string('name');
             $table->string('email');
             $table->string('password');
-            // $table->enum('role', ['super_admin', 'support']);
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
+            $table->softDeletes();
+
+            $table->unique(['email', 'deleted_at']);
         });
     }
 

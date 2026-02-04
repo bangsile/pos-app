@@ -19,8 +19,13 @@ return new class extends Migration
             $table->string('password');
             $table->foreignUuid('tenant_id')->constrained('tenants');
             $table->foreignUuid('outlet_id')->nullable()->constrained('outlets');
+            $table->boolean('is_active')->default(true);
             $table->rememberToken();
             $table->timestamps();
+            $table->softDeletes();
+
+            $table->unique(['email', 'deleted_at']);
+
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

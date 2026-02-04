@@ -69,7 +69,7 @@ class UserRoleSeeder extends Seeder
 
     public function role()
     {
-        Role::create(['name' => 'super-admin', 'guard_name' => 'system_users']);
+        Role::create(['name' => 'super-admin', 'guard_name' => 'system']);
         Role::create(['name' => 'owner']);
         Role::create(['name' => 'admin']);
         Role::create(['name' => 'cashier']);
