@@ -33,17 +33,46 @@ class UserRoleSeeder extends Seeder
             'name' => "Tenant 1",
             'status' => "active"
         ]);
-        $outlet = \App\Models\Outlet::create([
-            'name' => "Outlet 1",
-            'tenant_id' => $tenant->id,
-            'address' => 'Jl. In Aja Dulu'
+        $tenant2 = \App\Models\Tenant::create([
+            'name' => "Tenant 2",
+            'status' => "active"
         ]);
+
+        \App\Models\Subscription::create([
+            'tenant_id' => $tenant->id,
+            'plan' => 'pro',
+            'status' => 'active',
+            'started_at' => now()->startOfDay(),
+            'expired_at' => now()->addDays(15)->endOfDay()
+        ]);
+        \App\Models\Subscription::create([
+            'tenant_id' => $tenant2->id,
+            'plan' => 'basic',
+            'status' => 'trial',
+            'started_at' => now()->startOfDay(),
+            'expired_at' => now()->addDays(15)->endOfDay()
+        ]);
+
+        for ($i = 0; $i < 50; $i++) {
+            $outlet = \App\Models\Outlet::create([
+                'name' => "Outlet " . $i,
+                'tenant_id' => $tenant->id,
+                'address' => 'Jl. In Aja Dulu ' . $i
+            ]);
+        }
 
         $user = \App\Models\User::create([
             'name' => "Owner",
             'email' => "owner@mail.com",
             'password' => Hash::make('owner'),
             'tenant_id' => $tenant->id,
+        ]);
+        $user->assignRole('owner');
+        $user = \App\Models\User::create([
+            'name' => "Owner 2",
+            'email' => "owner2@mail.com",
+            'password' => Hash::make('owner'),
+            'tenant_id' => $tenant2->id,
         ]);
         $user->assignRole('owner');
 
@@ -64,7 +93,7 @@ class UserRoleSeeder extends Seeder
             'outlet_id' => $outlet->id,
         ]);
         $user->assignRole('cashier');
-        
+
     }
 
     public function role()

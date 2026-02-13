@@ -18,6 +18,39 @@ class Subscription extends Model
         'status'
     ];
 
+    protected $casts = [
+        'started_at' => 'datetime',
+        'expired_at' => 'datetime',
+    ];
+
+    // Helper
+    public function isUsable(): bool
+    {
+        return \in_array($this->status, ['trial', 'active'])
+            && $this->expired_at->isFuture();
+    }
+
+    public function isPro(): bool
+    {
+        return $this->isUsable() && $this->plan == 'pro';
+    }
+
+    public function isBasic(): bool
+    {
+        return $this->isUsable() && $this->plan == 'basic';
+    }
+
+    public function isTrial(): bool
+    {
+        return $this->isUsable() && $this->status == 'trial';
+    }
+
+    public function isExpired(): bool
+    {
+        return $this->expired_at->isPast()
+            || $this->status == 'expired';
+    }
+
     // Relation
     public function tenant(): BelongsTo
     {

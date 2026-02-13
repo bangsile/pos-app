@@ -10,30 +10,43 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @livewireStyles
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
 </head>
 
-<body x-data="{ page: 'comingSoon', 'loaded': true, 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }">
+<body x-data="{ 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }">
 
     <!-- ===== Page Wrapper Start ===== -->
-    <div class="relative p-6 bg-white z-1 sm:p-0">
-        <div class="relative flex flex-col justify-center w-full h-screen sm:p-0 lg:flex-row">
-            <div class="flex flex-col flex-1 w-full lg:w-1/2">
-                {{ $slot }}
-            </div>
-            <div class="relative items-center hidden w-full h-full bg-brand-950 dark:bg-white/5 lg:grid lg:w-1/2">
-                <div class="flex items-center justify-center z-1">
-                    <!-- ===== Common Grid Shape Start ===== -->
-                    <include src="./partials/common-grid-shape.html"></include>
-                    <div class="flex flex-col items-center max-w-xs">
-                        <a href="index.html" class="block mb-4">
-                            <img src="./images/logo/auth-logo.svg" alt="Logo" />
-                        </a>
-                    </div>
+    <div class="flex h-screen overflow-hidden">
+        <!-- ===== Sidebar Start ===== -->
+        <x-sidebar />
+        <!-- ===== Sidebar End ===== -->
+
+        <!-- ===== Content Area Start ===== -->
+        <div class="relative flex flex-col flex-1 overflow-x-hidden overflow-y-auto">
+            <!-- Small Device Overlay Start -->
+            <div x-cloak @click="sidebarToggle = false" :class="sidebarToggle ? 'block lg:hidden' : 'hidden'"
+                class="fixed w-full h-screen z-9 bg-gray-900/50"></div>
+            <!-- Small Device Overlay End -->
+
+            <!-- ===== Header Start ===== -->
+            <x-header />
+            <!-- ===== Header End ===== -->
+
+            <!-- ===== Main Content Start ===== -->
+            <main>
+                <div class="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">
+                    {{ $slot }}
                 </div>
-            </div>
+            </main>
+            <!-- ===== Main Content End ===== -->
         </div>
+        <!-- ===== Content Area End ===== -->
     </div>
     <!-- ===== Page Wrapper End ===== -->
+    <x-toast />
 </body>
 
 

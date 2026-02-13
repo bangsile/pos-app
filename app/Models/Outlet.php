@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,6 +13,14 @@ class Outlet extends Model
     use HasUuids;
 
     protected $fillable = ['tenant_id', 'name', 'address', 'phone'];
+
+    // Scope
+    public function scopeSearch(Builder $query, $search)
+    {
+        if ($search) {
+            $query->where('name', 'like', "%{$search}%");
+        }
+    }
 
     // Relation
     public function tenant(): BelongsTo
@@ -28,12 +37,14 @@ class Outlet extends Model
     {
         return $this->hasMany(OutletProduct::class);
     }
-    
-    public function transactions(): HasMany{
+
+    public function transactions(): HasMany
+    {
         return $this->hasMany(Transaction::class);
     }
 
-    public function cashSessions(): HasMany{
+    public function cashSessions(): HasMany
+    {
         return $this->hasMany(CashSession::class);
     }
 

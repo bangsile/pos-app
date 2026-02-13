@@ -13,7 +13,7 @@ return new class extends Migration {
         Schema::create('subscriptions', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('tenant_id')->constrained('tenants');
-            $table->enum('plan', ['trial', 'basic', 'pro']);
+            $table->enum('plan', ['basic', 'pro']);
             $table->dateTime('started_at')->default(now());
             $table->dateTime('expired_at')->nullable();
             $table->enum('status', ['trial', 'active', 'suspended', 'expired', 'canceled']);

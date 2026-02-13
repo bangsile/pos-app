@@ -12,12 +12,12 @@
     @livewireStyles
 </head>
 
-<body x-data="{ page: 'comingSoon', 'loaded': true, 'stickyMenu': false, 'sidebarToggle': false, 'scrollTop': false }">
+<body>
 
     <!-- ===== Page Wrapper Start ===== -->
     <div class="relative p-6 bg-white z-1 sm:p-0">
         <div class="relative flex flex-col justify-center w-full h-screen sm:p-0 lg:flex-row">
-            <div class="relative items-center hidden w-full h-full bg-brand-950 dark:bg-white/5 lg:grid lg:w-1/2">
+            <div class="relative items-center hidden w-full h-full bg-brand-950 dark:bg-white/5 lg:grid lg:w-3/5">
                 <div class="flex items-center justify-center z-1">
                     <!-- ===== Common Grid Shape Start ===== -->
                     <include src="./partials/common-grid-shape.html"></include>
