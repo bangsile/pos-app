@@ -64,6 +64,16 @@
                                 </span>
                             </a>
                         </li>
+                        <li>
+                            <a href="{{ route('product') }}" class="menu-item group"
+                                :class="page.includes('product') ? 'menu-item-active' :
+                                    'menu-item-inactive'">
+                                <i class="ph-fill ph-package text-2xl"></i>
+                                <span class="menu-item-text" :class="sidebarToggle ? 'lg:hidden' : ''">
+                                    Manajemen Produk
+                                </span>
+                            </a>
+                        </li>
                     @endif
 
                 </ul>

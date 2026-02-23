@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,6 +14,14 @@ class Product extends Model
 
     protected $fillable = ['tenant_id', 'sku', 'name'];
 
+    // Scope
+    public function scopeSearch(Builder $query, $search)
+    {
+        if ($search) {
+            $query->where('name', 'like', "%{$search}%");
+        }
+    }
+    
     // Relation
     public function tenant(): BelongsTo
     {
